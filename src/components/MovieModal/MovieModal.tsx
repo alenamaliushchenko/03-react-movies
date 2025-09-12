@@ -40,7 +40,11 @@ function MovieModal ({ movie, onClose }: MovieModalProps) {
                 {/* Додаємо картинку */}
                 {movie.backdrop_path && (
                     <img
-                    src={`https://image.tmdb.org/t/p/original${movie.backdrop_path}`}
+                    src={
+                        movie.backdrop_path
+                        ? `https://image.tmdb.org/t/p/original${movie.backdrop_path}`
+                        : '/placeholder.jpg'
+                    }
                     alt={movie.title}
                     className={css.image}
                     />
